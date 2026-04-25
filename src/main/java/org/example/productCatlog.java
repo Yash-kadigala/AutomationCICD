@@ -1,45 +1,78 @@
 package org.example;
 
+import abstractComponents.reUsable;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Wait;
 
-public class landingPag {
+import java.util.List;
+
+public class productCatlog extends reUsable {
     WebDriver driver;
-    public landingPag(WebDriver driver) {
+
+    public productCatlog(WebDriver driver) {
+        super(driver);
 
         this.driver = driver;
 
         PageFactory.initElements(driver, this);
 
     }
-    //WebElement userEmail = driver.findElement(By.id("userEmail"));
 
-//Page Factory
-    @FindBy(id ="userEmail")
-    WebElement userEmail;
+    //Page Factory
+    @FindBy(css = ".mb-3")
+    List<WebElement> products;
 
-    @FindBy(id ="userPassword")
-    WebElement password;
+    @FindBy(css = ".ng-animating")
+    WebElement spinner;
 
-    @FindBy(id ="login")
-    WebElement loginButton;
- public void loginApplication(String email, String pass) {
+    @FindBy(css = ".mb-3")
+    WebElement productsBy;
 
-     userEmail.sendKeys(email);
-     password.sendKeys(pass);
-        loginButton.click();
-
- }
- public void goTo() {
-     driver.get("https://rahulshettyacademy.com/client/#/auth/login");
- }
+    @FindBy(css = "#toast-container")
+    WebElement tostMessage;
 
 
 
+    //By productsBy = By.cssSelector(".mb-3");
 
+      By addCart = By.cssSelector(".card-body button:last-of-type");
+
+      //By tostMessage = By.cssSelector("#toast-container");
+
+
+
+
+    //By annieMating  =  By.cssSelector(".ng-animating");
+
+
+    public List<WebElement> getproductlist() {
+
+        waitforWebElementToAppear(productsBy);
+        return products;
+    }
+
+    public WebElement getProductByname(String productname){
+
+        WebElement prod = products.stream().filter(Product-> Product.findElement(By.cssSelector("b")).getText().
+                equalsIgnoreCase(productname)).findFirst().orElse(null);
+       return prod;
+    }
+
+    public void addproductToCart(String productname){
+
+       WebElement prod = getProductByname(productname);
+
+        prod.findElement(addCart).click();
+        waitforWebElementToAppear(tostMessage);
+        waitforElementToDisappear(spinner);
+
+
+    }
 
 
 }

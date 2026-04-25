@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite  name="All Test Suite">
+
+    <listeners>
+        <!-- Update this to your actual listener class -->
+        <listener class-name="testComponents.Listeners"/>
+    </listeners>
+
+    <test verbose="5" preserve-order="true" name="ErrorHandlingTests">
+        <groups>
+            <run>
+                <include name="ErrorHandling"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="FrameWork1.ErrorValidations"/>
+        </classes>
+    </test>
+
+<!--    <test verbose="2" preserve-order="true" name="ShoppingTests">-->
+<!--        <classes>-->
+<!--            <class name="FrameWork1.shoppingWebsite"/>-->
+<!--        </classes>-->
+<!--    </test>-->
+
+</suite>
